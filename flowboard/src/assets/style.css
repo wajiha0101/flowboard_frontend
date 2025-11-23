@@ -1,0 +1,1681 @@
+
+@import url('https://api.fontshare.com/v2/css?f[]=geist@400,500,700&display=swap');
+@import 'tailwindcss';
+
+html, body {
+  font-family: "Geist", sans-serif !important;
+}
+
+/* 2) Tailwind directives (must appear exactly once in your main CSS file) */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 3) Single global font rule — only one global rule. */
+:root {
+  --app-font-sans: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+html, body {
+  font-family: var(--app-font-sans) !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+} 
+
+@custom-variant dark (&:is(.dark *));
+
+
+
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.145 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.145 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.985 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.396 0.141 25.723);
+  --destructive-foreground: oklch(0.637 0.237 25.331);
+  --border: oklch(0.269 0 0);
+  --input: oklch(0.269 0 0);
+  --ring: oklch(0.439 0 0);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(0.269 0 0);
+  --sidebar-ring: oklch(0.439 0 0);
+}
+
+@theme inline {
+  --font-sans: 'Geist', 'Geist Fallback';
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* === PROJECT STYLES (All Purple → Pink Updated) === */
+:root {
+    --primary-color: #EC4899;
+    --primary-dark: #EC4899;
+    --secondary-color: #EC4899;
+    --accent-color: #EC4899;
+    --text-color: #1F2937;
+    --bg-light: #F9FAFB;
+    --sidebar-bg: #EC4899; /* Light purple for light mode */
+    --sidebar-bg-dark: #EC4899; /* Darker purple for dark mode */
+    --sidebar-header-bg: #EC4899;
+    --card-border: #E2E8F0; /* Updated for better contrast in light mode */
+    --card-bg: #FFFFFF;
+}
+
+body {
+    font-family: 'Geist', sans-serif !important;
+    background-color: var(--bg-light);
+    color: var(--text-color);
+    transition: background-color 0.3s ease, color 0.3s ease;
+    font-size: 1rem; /* Fixed typo: was 600rem, now standard size */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.app-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+[data-bs-theme="dark"] {
+    --bg-light: #1F2937;
+    --text-color: #F3F4F6;
+    --sidebar-bg: #9d3e70; /* softer pink for sidebar/topbar in dark mode */
+    --sidebar-header-bg: #4B5563;
+    --card-bg: #2f3136;
+    --card-border: #4B5563;
+}
+
+
+.main-content {
+  
+    flex-grow: 1;
+    margin-left: 250px;
+    margin-top: 100px;
+    margin-bottom: 60px;
+    padding: 20px; /* Increased for consistent spacing */
+    width: calc(100% - 250px);
+    min-width: 1400px;
+    min-height: calc(100vh - 120px);
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+      padding-bottom: 0;
+  margin-bottom: 0;
+}
+
+h3, h4, h5, h6 {
+    font-weight: 600; /* Increased weight for better hierarchy */
+    color: var(--primary-color);
+}
+
+h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--primary-color);
+}
+h2 {
+  font-size: 1.75rem;
+  font-weight: 600;
+}
+p, li, td, th {
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+[data-bs-theme="dark"] .primary-color {
+    color: #EC4899;
+}
+
+.primary-color {
+    color: var(--primary-color);
+}
+
+.primary-bg {
+    background-color: var(--primary-color) !important;
+    transition: background-color 0.3s ease;
+}
+
+.navbar {
+    background: linear-gradient(90deg, #EC4899, #EC4899) !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    height: 80px;
+}
+
+.navbar-brand {
+    color: white !important;
+    font-family: 'Geist', sans-serif !important;
+    font-size: 1.8rem;
+    font-weight: 700;
+    padding: 5px 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.nav-link, .nav-text {
+    color: white !important;
+}
+
+.card {
+    transition: box-shadow 0.3s ease;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Added subtle shadow */
+    border: none;
+    border-radius: 12px;
+    background-color: var(--card-bg);
+    border: 1px solid var(--card-border); /* Added for contrast */
+}
+
+[data-bs-theme="dark"] .card {
+    background: linear-gradient(135deg, #374151, #374151);
+}
+
+.card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); /* Enhanced hover effect */
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    border-radius: 8px; /* Softer corners for modern look */
+    padding: 8px 16px;
+    transition: all 0.2s ease-in-out; /* Smooth hover animation */
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-dark);
+    border-color: var(--primary-dark);
+    transform: translateY(-2px); /* Subtle lift effect */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Shadow on hover */
+}
+
+.quick-action-btn {
+    width: 100%;
+    padding: 8px 16px;
+    font-size: 0.875rem;
+    text-align: center;
+}
+
+.sidebar {
+    background-color: var(--sidebar-bg) !important;
+    width: 250px;
+    position: fixed;
+    height: calc(100vh - 80px);
+    top: 100px;
+    left: 0;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    border-right: 2px solid var(--card-border);
+}
+
+.sidebar-header {
+    background-color: var(--sidebar-header-bg) !important;
+    padding: 20px;
+}
+
+.sidebar-text {
+    color: var(--text-color) !important;
+}
+
+.chat-panel {
+    max-height: 300px;
+    overflow-y: auto;
+    padding: 15px;
+}
+
+.nav-link {
+    color: var(--text-color) !important;
+    padding: 12px 25px 12px 35px;
+    border-radius: 8px;
+    transition: background-color 0.3s ease;
+    margin: 5px 5px;
+    display: block;
+    width: calc(100% - 10px);
+}
+
+.nav-link:hover {
+    background-color: var(--secondary-color);
+}
+
+.nav-link.active {
+    background-color: var(--accent-color);
+    color: white;
+}
+
+.nav-dropdown-item {
+    color: #1F2937;
+    padding: 8px 20px;
+    transition: background-color 0.3s ease;
+}
+
+.container-fluid {
+    width: 100% !important;
+    max-width: none !important;
+    padding: 0 5px !important;
+    margin: 0 !important;
+}
+
+.nav-dropdown-item:hover {
+    background-color: var(--accent-color);
+    color: white;
+}
+
+.project-link {
+    padding-left: 30px;
+}
+
+.chat-message {
+    margin: 8px 0;
+    padding: 12px 15px; /* Adjusted for better spacing */
+    background-color: #f1c6dc; /* Light purple for messages */
+    border-radius: 12px; /* Rounded for modern chat UI */
+    transition: background-color 0.3s ease;
+    max-width: 80%; /* Mimics modern chat apps */
+}
+
+.chat-message:nth-child(even) {
+    background-color: #e69fc3; /* Slightly different shade for alternating messages */
+}
+
+[data-bs-theme="dark"] .chat-message {
+    background-color: #4B5563;
+}
+
+.chat-box {
+    position: fixed;
+    bottom: 80px;
+    right: 20px;
+    width: 350px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    background-color: var(--card-bg);
+    z-index: 1000;
+    display: none;
+    animation: slideIn 0.3s ease-in-out;
+}
+
+[data-bs-theme="dark"] .chat-box {
+    background-color: var(--card-bg);
+}
+
+.chat-box.open {
+    display: block;
+}
+
+/* === Footer Styling === */
+footer {
+
+  background-color: #f8f9fa; /* Light background */
+  color: #333; /* Dark text for readability */
+  text-align: center;
+  border-top: 1px solid #e0e0e0; /* Soft border for separation */
+width: calc(100% + 2.5rem);
+  margin-left: -20px;
+  margin-right: -1rem;
+  background-color: var(--background, #fff);
+  color: var(--foreground, #333); padding: 1rem 0; /* slightly thinner */
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  font-size: 17.75rem !important; /* smaller text */
+  line-height: 1.9   !important; /* tighter vertical spacing */
+
+  padding: 1rem 0; /* slightly thinner */
+  margin-top: 3.2rem;   /* THIS LINE */
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+
+  width: calc(100% + 2.5rem);
+  margin-left: -20px;
+  margin-right: -1rem;
+
+  
+}
+
+
+footer .footer-content {
+  
+  display: flex;
+  justify-content: center; /* Center-align content */
+  align-items: flex-start; /* Align items at the top */
+  gap: 3rem; /* Add space between columns */
+  flex-wrap: wrap; /* Ensure responsiveness */
+
+    max-width: 80rem;  /* Original width of the content */
+  margin: 0 auto;    /* Center-aligned content */
+  padding: 0 2rem;  
+}
+
+
+footer h3 {
+  font-size: 1.2rem; /* Larger heading size */
+  font-weight: 600;
+  color: #000; /* Black for the headings */
+  margin-bottom: 1rem;
+}
+
+footer a {
+  font-size: 1rem;
+  color: #555; /* Grey color for links */
+  text-decoration: none; /* Remove underline by default */
+  display: block; /* Make links block for better spacing */
+  margin-bottom: 0.5rem; /* Add spacing between links */
+  transition: color 0.3s ease, text-decoration 0.3s ease; /* Smooth transition for hover */
+}
+
+footer a:hover {
+  color: #fff; /* White color on hover */
+  text-decoration: underline; /* Underline on hover */
+}
+
+footer p {
+  font-size: 0.9rem;
+  color: #555; /* Lighter grey color for footer text */
+  margin-top: 2rem; /* Space above the copyright text */
+}
+
+
+footer,
+footer a,
+footer p,
+footer span {
+  font-size: 0.7rem !important; /* smaller text */
+  line-height: 1.1 !important;  /* compact spacing */
+  font-weight: 400;
+}
+/* === Make the pink gradient footer thinner === */
+footer.border-t {
+  padding-top: 0.1rem !important;  /* reduced from Tailwind py-12 (3rem) */
+  padding-bottom: 0.1rem !important;
+}
+
+footer.border-t .grid {
+  gap: 4.25rem !important;
+}
+
+
+footer.border-t {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;   /* centers content vertically */
+  padding-top: 0.5rem !important;
+  padding-bottom: 0.1 rem !important;
+}
+
+/* === Final FlowBoard Footer Styling === */
+
+/* Keep everything centered properly */
+footer.border-t .max-w-7xl {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* FlowBoard logo and tagline */
+footer.border-t .flex.items-center.gap-2 {
+  justify-content: center;
+  margin-bottom: 0.25rem;
+}
+
+footer.border-t .flex.items-center.gap-2 span {
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+}
+
+footer.border-t p {
+  font-size: 0.8rem !important;
+  line-height: 1.4 !important;
+  margin-top: 0.25rem;
+  margin-bottom: 0.75rem;
+}
+
+/* Headings (Product / Company / Resources) */
+footer.border-t h3 {
+  font-size: 1rem !important;       /* slightly bigger */
+  font-weight: 600 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  margin-bottom: 0.5rem;
+}
+
+/* Keep the link font smaller */
+footer.border-t a {
+  font-size: 0.75rem !important;
+  line-height: 1.3;
+}
+
+/* Grid spacing */
+footer.border-t .grid {
+  gap: 1.25rem !important;
+  justify-content: center;
+  text-align: center;
+}
+
+/* Restore full-width border line above © 2025 text */
+footer.border-t .border-t {
+  border-top: 1px solid rgba(255, 255, 255, 0.3) !important;
+  width: 100% !important;
+  opacity: 1 !important;
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+}
+
+/* Bottom © text */
+footer.border-t p.text-center {
+  font-size: 0.75rem !important;
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+
+
+
+
+.footer p,
+.footer a {
+    color: #A0A0A0; /* Consistent light grey for all text */
+    margin: 0;
+    font-family: 'Geist', sans-serif !important;
+    text-decoration: none; /* Remove underline by default */
+}
+
+.footer a {
+    margin-left: 1rem;
+    transition: color 0.3s ease; /* Smooth transition for hover effect */
+}
+
+.footer a:hover {
+color : black;
+}
+
+.chat-toggle {
+    position: fixed;
+    right: 20px;
+    z-index: 1001;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    bottom: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease;
+    padding: 0;
+    line-height: 60px;
+    text-align: center;
+}
+
+.chat-toggle:hover {
+    transform: scale(1.1);
+}
+
+.chat-input-group {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--card-border);
+    border-radius: 25px;
+    overflow: hidden;
+    background-color: var(--bg-light);
+    transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+[data-bs-theme="dark"] .chat-input-group {
+    background-color: var(--card-bg);
+    border-color: var(--card-border);
+}
+
+.chat-input-field {
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 10px 15px;
+    font-size: 0.9rem;
+    color: var(--text-color);
+    flex-grow: 1;
+}
+
+.chat-input-field:focus {
+    box-shadow: none !important;
+    outline: none;
+}
+
+.chat-send-button {
+    background-color: var(--primary-color);
+    border: none;
+    border-radius: 0 25px 25px 0;
+    padding: 10px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.chat-send-button:hover {
+    background-color: var(--primary-dark);
+    transform: scale(1.05);
+}
+
+.chat-send-button:disabled {
+    background-color: #D1D5DB;
+    cursor: not-allowed;
+}
+
+.table {
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.table th {
+    cursor: pointer;
+    user-select: none;
+}
+
+.table-striped tbody tr:nth-of-type(odd) {
+    background-color: #EC4899; /* Subtle purple tint for alternating rows */
+}
+
+.table-hover tbody tr:hover {
+    background-color: #EC4899; /* Hover effect for tables */
+}
+
+.skeleton {
+    background: linear-gradient(90deg, #EC4899 25%, #EC4899 50%, #EC4899 75%); /* Themed purple skeleton */
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+}
+
+[data-bs-theme="dark"] .skeleton {
+    background: linear-gradient(90deg, #4B5563 25%, #374151 50%, #4B5563 75%);
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateY(100px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+
+@keyframes loading {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+.animate-fade-in {
+    animation: fadeIn 0.3s ease-in;
+}
+
+.icon-margin {
+  background: linear-gradient(90deg, #ec4899, #f472b6); /* soft pink gradient */
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-right: 10px;
+  transition: opacity 0.3s ease;
+}
+
+.icon-margin:hover {
+  opacity: 0.85; /* slight glow effect */
+}
+    
+
+.chart-container {
+    height: 300px;
+    width: 100%;
+    opacity: 0;
+    animation: fadeIn 0.3s ease-in forwards;
+    animation-delay: 0.2s;
+}
+
+.chart-container canvas {
+    max-height: 300px;
+    width: 100% !important;
+}
+
+button, input, select {
+    transition: outline 0.2s ease;
+}
+
+button:focus, input:focus, select:focus {
+    outline: 2px solid var(--accent-color);
+}
+
+.form-select {
+    border-color: #EC4899; /* Themed project filter dropdown */
+    background-color: #EC4899;
+}
+
+.form-select:focus {
+    border-color: #EC4899;
+    box-shadow: 0 0 0 0.2rem #EC4899;
+}
+
+.modal-body .btn {
+    margin-left: auto; /* Right-align modal buttons */
+    display: block;
+}
+
+.toast {
+    font-size: 0.9rem;
+}
+
+/* Login Page Styles */
+.authincation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.authincation .authincation-content .auth-form {
+    width: 100%;
+    min-width: 700px;
+    padding: 30px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.authincation .authincation-content .auth-form h4 {
+    color: #1F2937;
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+}
+
+.authincation .authincation-content .auth-form .form-group {
+    margin-bottom: 15px;
+    text-align: left;
+    width: 100%;
+}
+
+.authincation .authincation-content .auth-form .form-group label {
+    display: block;
+    color: #374151;
+    font-weight: 500;
+    margin-bottom: 5px;
+    font-size: 0.95rem;
+}
+
+.authincation .authincation-content .auth-form .form-control {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #D1D5DB;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    background-color: white;
+    color: #1F2937;
+    transition: border-color 0.3s ease;
+    box-sizing: border-box;
+}
+
+.authincation .authincation-content .auth-form .form-control:focus {
+    border-color: var(--primary-color);
+    outline: none;
+}
+
+.authincation .authincation-content .auth-form .form-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    width: 100%;
+}
+
+.authincation .authincation-content .auth-form .form-check label {
+    color: #6B7280;
+    font-weight: 300;
+    font-size: 0.9rem;
+}
+
+.authincation .authincation-content .auth-form .form-check input {
+    margin-right: 5px;
+}
+
+.authincation .authincation-content .auth-form a {
+    color: #6B7280;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.authincation .authincation-content .auth-form a:hover {
+    text-decoration: underline;
+    color: var(--accent-color);
+}
+
+.authincation .authincation-content .auth-form .btn-primary {
+    width: 100%;
+    padding: 10px;
+    font-size: 1rem;
+    margin-bottom: 15px;
+    background-color: var(--primary-color) !important;
+    border-color: var(--primary-color) !important;
+    color: white !important;
+    border-radius: 6px;
+}
+
+.authincation .authincation-content .auth-form .btn-primary:hover {
+    background-color: var(--primary-dark) !important;
+    border-color: var(--primary-dark) !important;
+}
+
+.authincation .authincation-content .auth-form .new-account p {
+    color: #6B7280;
+    font-size: 0.9rem;
+}
+
+
+
+
+
+
+
+/* UserProfilePage Styles */
+.user-profile-container {
+    max-width: 1200px; /* Slightly narrower than main-content for focus */
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.user-profile-header {
+    padding: 15px 20px;
+    border-bottom: 1px solid var(--card-border); /* Subtle divider */
+    background-color: var(--card-bg);
+    border-radius: 8px 8px 0 0; /* Rounded top corners */
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px; /* Space between arrow and text block */
+}
+
+
+.user-profile-header .text-block {
+    display: flex;
+    flex-direction: column; /* Stack heading and description vertically */
+    gap: 5px; /* Small gap between heading and description */
+}
+
+[data-bs-theme="dark"] .user-profile-header {
+    background-color: transparent; /* No background in dark mode */
+    border-bottom-color: var(--card-border);
+}
+
+.user-profile-header h1 {
+    font-size: 1.75rem; /* Slightly smaller for balance */
+    color: black;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.user-profile-header p {
+    font-size: 0.9rem;
+    color: var(--text-color);
+    opacity: 0.7; /* Subtle text for description */
+}
+
+
+.user-profile-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--card-border); /* Subtle border for definition */
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: box-shadow 0.3s ease;
+    padding: 20px;
+}
+
+.user-profile-card:hover {
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15); /* Enhanced hover for depth */
+}
+
+[data-bs-theme="dark"] .user-profile-card {
+    background: linear-gradient(135deg, #374151, #2D3748); /* Matches .card dark mode */
+    border-color: var(--card-border);
+}
+
+.user-profile-icon {
+    font-size: 80px; /* Slightly smaller for balance */
+    color: var(--secondary-color);
+    margin-bottom: 10px;
+}
+
+.user-profile-info h2 {
+    font-size: 1.2rem;
+    color: black;
+    font-weight: 600;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #EC4899; /* Subtle section divider */
+    margin-bottom: 15px;
+}
+
+[data-bs-theme="dark"] .user-profile-info h2 {
+    color: var(--accent-color);
+}
+
+.user-profile-form-group {
+    background-color: #EC4899; /* Light purple shading */
+    border-radius: 6px;
+    padding: 10px 15px;
+    margin-bottom: 15px;
+    transition: background-color 0.3s ease;
+}
+
+[data-bs-theme="dark"] .user-profile-form-group {
+    background-color: #EC4899;
+}
+
+.user-profile-form-group label {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-color);
+    margin-bottom: 5px;
+}
+
+.user-profile-form-group .form-control-plaintext {
+    font-size: 0.95rem;
+    color: var(--text-color);
+    padding: 5px 0;
+}
+
+.user-profile-form-group textarea.form-control-plaintext {
+    line-height: 1.5;
+}
+
+
+
+
+
+
+
+.back-button {
+    display: inline-flex;
+    align-items: center;
+    background-color: transparent; /* Explicitly set transparent background */
+    border: none; /* Ensure no border */
+    color: var(--secondary-color); /* Default color for arrow visibility */
+    font-size: 3.25rem;
+    line-height: 1;
+    text-decoration: none;
+    border-radius: 0; /* Remove border radius */
+    transition: color 0.2s ease; /* Transition for hover color change */
+}
+
+.back-button:hover {
+    color: var(--primary-dark); /* Change to darker shade on hover */
+}
+
+.back-button:focus {
+    outline: 2px solid var(--accent-color); /* Keep accessibility outline */
+    outline-offset: 2px;
+}
+
+.back-button:disabled {
+    color: #D1D5DB;
+    cursor: not-allowed;
+}
+
+[data-bs-theme="dark"] .back-button {
+    color: var(--accent-color); /* Default color in dark mode */
+}
+
+[data-bs-theme="dark"] .back-button:hover {
+    color: var(--primary-color); /* Change to primary color on hover in dark mode */
+}
+/* === Original Homepage Global Styles (restored exactly) === */
+
+
+/* Root theme variables */
+:root {
+  --background: #0a0a0a;
+  --foreground: #fafafa;
+  --card: #111111;
+  --card-foreground: #fafafa;
+  --popover: #111111;
+  --popover-foreground: #fafafa;
+  --primary: #ec4899;
+  --primary-foreground: #ffffff;
+  --secondary: #f9a8d4;
+  --secondary-foreground: #111111;
+  --muted: #1e1e1e;
+  --muted-foreground: #9ca3af;
+  --accent: #f472b6;
+  --accent-foreground: #111111;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #27272a;
+  --input: #27272a;
+  --ring: #f9a8d4;
+  --radius: 0.5rem;
+}
+
+/* Dark mode */
+[data-theme="dark"] {
+  --background: #0a0a0a;
+  --foreground: #fafafa;
+  --card: #111111;
+  --card-foreground: #fafafa;
+  --popover: #111111;
+  --popover-foreground: #fafafa;
+  --primary: #ec4899;
+  --primary-foreground: #ffffff;
+  --secondary: #f9a8d4;
+  --secondary-foreground: #111111;
+  --muted: #1e1e1e;
+  --muted-foreground: #9ca3af;
+  --accent: #f472b6;
+  --accent-foreground: #111111;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #27272a;
+  --input: #27272a;
+  --ring: #f9a8d4;
+  --radius: 0.5rem;
+}
+
+/* Base background and typography */
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: 'Geist', sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Borders and cards */
+.border-border {
+  border-color: var(--border);
+}
+
+.bg-background {
+  background-color: var(--background);
+}
+
+.bg-card {
+  background-color: var(--card);
+}
+
+/* Gradient variables */
+.from-primary {
+  --tw-gradient-from: var(--primary);
+  --tw-gradient-to: rgb(236 72 153 / 0);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+
+.to-accent {
+  --tw-gradient-to: var(--accent);
+}
+
+.from-secondary {
+  --tw-gradient-from: var(--secondary);
+  --tw-gradient-to: rgb(249 168 212 / 0);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+
+.via-background {
+  --tw-gradient-stops: var(--tw-gradient-from), var(--background), var(--tw-gradient-to);
+}
+
+.to-background {
+  --tw-gradient-to: var(--background);
+}
+
+/* Glassy overlay and subtle noise */
+.backdrop-blur-md {
+  backdrop-filter: blur(12px);
+}
+
+.backdrop-blur-xl {
+  backdrop-filter: blur(24px);
+}
+
+.mix-blend-difference {
+  mix-blend-mode: difference;
+}
+
+/* Hover and transition styles */
+button,
+a {
+  transition: all 0.3s ease;
+}
+/* === HOMEPAGE ORIGINAL (LIGHT-ONLY, RESTORED) === */
+
+/* Tailwind layers */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Light Theme Colors (locked, no dark mode) */
+:root {
+  --background: #fff5f7; /* soft pastel pink background */
+  --foreground: #111111;
+  --card: #ffffff;
+  --card-foreground: #111111;
+  --popover: #ffffff;
+  --popover-foreground: #111111;
+  --primary: #ec4899;   /* vivid pink */
+  --primary-foreground: #ffffff;
+  --secondary: #f9a8d4; /* baby pink */
+  --secondary-foreground: #111111;
+  --muted: #fdf2f8; /* extra soft pinkish background */
+  --muted-foreground: #444444;
+  --accent: #f472b6; /* bright accent pink */
+  --accent-foreground: #111111;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #fbcfe8;
+  --input: #f9a8d4;
+  --ring: #ec4899;
+  --radius: 0.5rem;
+}
+
+/* General Page Styling */
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: 'Geist', sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Backgrounds */
+.bg-background {
+  background-color: var(--background);
+}
+
+.bg-card {
+  background-color: var(--card);
+}
+
+/* Borders */
+.border-border {
+  border-color: var(--border);
+}
+
+/* Gradients (exact same as original) */
+.from-primary {
+  --tw-gradient-from: var(--primary);
+  --tw-gradient-to: rgb(236 72 153 / 0);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+
+.to-accent {
+  --tw-gradient-to: var(--accent);
+}
+
+.from-secondary {
+  --tw-gradient-from: var(--secondary);
+  --tw-gradient-to: rgb(249 168 212 / 0);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+
+.via-background {
+  --tw-gradient-stops: var(--tw-gradient-from), var(--background), var(--tw-gradient-to);
+}
+
+.to-background {
+  --tw-gradient-to: var(--background);
+}
+
+/* Effects */
+.backdrop-blur-md {
+  backdrop-filter: blur(12px);
+}
+
+.backdrop-blur-xl {
+  backdrop-filter: blur(24px);
+}
+
+.mix-blend-difference {
+  mix-blend-mode: difference;
+}
+
+/* Smooth hover transitions */
+button,
+a {
+  transition: all 0.3s ease;
+}
+
+/* === Precise Color Overrides (exact per-element fix) === */
+
+/* ✨ Transform Your Workflow */
+h1 span.bg-gradient-to-r {
+  color: #ffffff !important;
+  background: none !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Schedule Demo button text white */
+button.rounded-lg.border-2.border-primary {
+  color: #ffffff !important;
+}
+
+/* Watch Demo link black */
+button.group.flex.items-center.gap-2,
+button.group.flex.items-center.gap-2 span {
+  color: #111111 !important;
+}
+
+/* Easy to Use / Secure / Scalable headings black */
+#why-us .font-sans.font-semibold.text-foreground {
+  color: #111111 !important;
+}
+
+/* Tick / feature icons black */
+svg,
+#features svg,
+#pricing svg {
+  color: #111111 !important;
+  stroke: #111111 !important;
+}
+
+/* Footer text and icons black */
+footer p,
+footer a,
+footer span,
+footer svg {
+  color: #111111 !important;
+  stroke: #111111 !important;
+}
+
+
+
+
+
+/* === UNIVERSAL HOMEPAGE STYLING (APPLIED TO WHOLE PROJECT) === */
+
+/* Global font */
+body, h1, h2, h3, h4, h5, h6, button, input, select, textarea {
+  font-family: 'Geist', 'Roboto', sans-serif !important;
+}
+
+/* Gradient topbar + footer */
+.navbar, footer {
+  background: linear-gradient(90deg, #ec4899, #f472b6) !important;
+  color: white !important;
+}
+/* Dark mode softer footer & topbar */
+/* Dark mode softer footer & topbar gradient */
+[data-bs-theme="dark"] .navbar,
+[data-bs-theme="dark"] footer {
+  background: linear-gradient(90deg, #b03b78, #d1629c) !important;
+}
+
+
+
+/* Buttons (Bootstrap override) */
+.btn-primary,
+button.btn-primary {
+  background-color: #ec4899 !important;
+  border-color: #ec4899 !important;
+  color: white !important;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+.btn-primary:hover {
+  background-color: #f472b6 !important;
+  border-color: #f472b6 !important;
+}
+
+/* Secondary / outline buttons */
+.btn-outline-primary {
+  color: #ec4899 !important;
+  border-color: #ec4899 !important;
+}
+.btn-outline-primary:hover {
+  background-color: #fce7f3 !important;
+  color: #ec4899 !important;
+}
+
+/* Text links */
+a, .nav-link {
+  color: #1f2937 !important;
+  transition: color 0.2s ease;
+}
+a:hover, .nav-link:hover {
+  color: #ec4899 !important;
+}
+
+/* Footer links */
+footer a {
+  color: #ffffffcc !important;
+}
+footer a:hover {
+  color: #ffffff !important;
+}
+
+/* Pink accent background for panels */
+.card, .offcanvas, .modal-content {
+  background-color: #fff;
+  border: 1px solid #f9a8d4;
+  border-radius: 12px;
+}
+[data-bs-theme="dark"] .card, 
+[data-bs-theme="dark"] .offcanvas, 
+[data-bs-theme="dark"] .modal-content {
+  background-color: #1f1f1f;
+  border-color: #333;
+}
+
+
+/* Universal loading overlay */
+.loading-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  backdrop-filter: blur(8px);
+  background: rgba(236, 72, 153, 0.04); /* lighter pastel pink */
+
+  transition: background 0.3s ease;
+}
+
+/* Spinner color */
+.loading-spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid rgba(236, 72, 153, 0.25);
+  border-top: 4px solid #ec4899;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+/* Slightly different tone for dark mode */
+@media (prefers-color-scheme: dark) {
+  .loading-overlay {
+    background: rgba(255, 255, 255, 0.05); /* translucent neutral layer */
+    backdrop-filter: blur(10px);
+  }
+  .loading-spinner {
+    border: 4px solid rgba(255, 255, 255, 0.1);
+    border-top: 4px solid #f9a8d4; /* light pink spinner accent */
+  }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+
+
+
+/* === Override Old Purple Primary Theme with Pink Gradient === */
+:root {
+  --primary: #ec4899;   /* Tailwind pink-500 */
+  --accent: #f472b6;    /* Tailwind pink-400 */
+}
+
+/* Replace text-primary globally */
+.text-primary,
+.icon-primary,
+.bi.text-primary {
+  color: var(--primary) !important;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Optional hover glow for interactivity */
+.text-primary:hover,
+.icon-primary:hover {
+  opacity: 0.85;
+}
+ .chat-toggle.btn-primary {
+  background-color: #ffffff !important; /* white background */
+  color: #ec4899 !important; /* pink icon */
+  border: 2px solid #ec4899 !important;
+}
+
+.chat-toggle.btn-primary:hover {
+  background-color: #e3a1c5 !important; /* soft pink hover */
+  color: #ec4899 !important;
+}
+
+
+.nav-link {
+  display: block;
+  width: 100%;
+  border-radius: 6px;
+  padding: 0.6rem 1rem;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.sidebar .nav-link,
+.sidebar .nav-link:hover,
+.sidebar .nav-link.active {
+  display: block;
+  width: calc(100% + 20px); /* extend full hover evenly */
+  box-sizing: border-box;
+  transition: background-color 0.25s ease, color 0.25s ease;
+  margin-right: -10px; /* balances width expansion */
+  padding-right: 65px;
+}
+
+.sidebar .nav-link:hover,
+.sidebar .nav-link.active {
+  background-color: #f9a8d4 !important;
+  color: #000 !important;
+  border-radius: 6px;
+  transform: none !important;
+}
+
+
+/* === Fix dark mode text visibility (notifications, sidebar, profile menu) === */
+
+[data-bs-theme="dark"] .dropdown-menu,
+[data-bs-theme="dark"] .sidebar,
+[data-bs-theme="dark"] .offcanvas,
+[data-bs-theme="dark"] .nav-dropdown,
+[data-bs-theme="dark"] .dropdown-item {
+  background-color: #1e1e1e !important; /* dark neutral background */
+  color: #f3f4f6 !important; /* light grey text */
+}
+
+/* Sidebar links in dark mode */
+[data-bs-theme="dark"] .sidebar .nav-link {
+  color: #f3f4f6 !important;
+}
+[data-bs-theme="dark"] .sidebar .nav-link:hover,
+[data-bs-theme="dark"] .sidebar .nav-link.active {
+  color: #ffffff !important;
+  background-color: #f9a8d4 !important; /* keep pink hover */
+}
+
+/* Notifications dropdown */
+[data-bs-theme="dark"] .dropdown-menu.show {
+  background-color: #2b2b2b !important;
+  color: #f3f4f6 !important;
+}
+[data-bs-theme="dark"] .dropdown-item {
+  color: #f3f4f6 !important;
+}
+[data-bs-theme="dark"] .dropdown-item:hover {
+  background-color: #f9a8d4 !important;
+  color: #000 !important;
+}
+
+/* Profile dropdown */
+[data-bs-theme="dark"] .nav-dropdown .dropdown-item,
+[data-bs-theme="dark"] .nav .dropdown-menu {
+  color: #f3f4f6 !important;
+}
+[data-bs-theme="dark"] .nav-dropdown .dropdown-item:hover {
+  color: #000 !important;
+  background-color: #f9a8d4 !important;
+}
+
+
+.kanban-board {
+  display: flex;
+  gap: 1rem;
+}
+.kanban-column {
+  flex: 1;
+  background-color: rgba(255,255,255,0.6);
+  border-radius: 12px;
+  padding: 1rem;
+  border: 1px solid rgba(236,72,153,0.2);
+}
+.kanban-container {
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  overflow-x: auto;
+  padding: 1rem;
+}
+
+.kanban-column {
+  background: rgba(255,255,255,0.8);
+  flex: 1;
+  border-radius: 10px;
+  padding: 1rem;
+  min-width: 300px;
+  transition: background 0.3s;
+}
+
+.kanban-column.dragging-over {
+  background: #ffe4ec; /* light pink highlight when dragging */
+}
+
+.kanban-task {
+  background: white;
+  border: 1px solid #f9a8d4;
+  border-radius: 8px;
+  padding: 10px;
+  margin-bottom: 10px;
+  transition: transform 0.2s ease, box-shadow 0.2s;
+}
+
+.kanban-task.dragging {
+  transform: rotate(2deg);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+.kanban-container {
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  overflow-x: auto;
+}
+
+.kanban-column {
+  background-color: rgba(255, 255, 255, 0.9);
+  border-radius: 10px;
+  padding: 1rem;
+  min-width: 250px;
+  flex: 1;
+  transition: background-color 0.2s ease;
+}
+
+[data-bs-theme="dark"] .kanban-column {
+  background-color: rgba(31, 41, 55, 0.9);
+}
+
+.kanban-task {
+  background-color: #f9a8d4;
+  border-radius: 8px;
+  padding: 0.75rem;
+  margin-bottom: 0.5rem;
+  cursor: grab;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.kanban-task.dragging {
+  background-color: #f472b6;
+  transform: scale(1.05);
+  cursor: grabbing;
+}
+
+.dragging-over {
+  background-color: rgba(236, 72, 153, 0.15);
+}
+
+/* To-Do List checkboxes */
+.form-check-input {
+  accent-color: var(--primary-color, #ec4899) !important;
+}
+
+[data-bs-theme="dark"] .form-check-input {
+  accent-color: #d1d5db !important; /* light grey in dark mode */
+}
+
+/* Progress bar theme */
+.progress-bar {
+  background-color: #ec4899 !important; /* pink for light mode */
+}
+[data-bs-theme="dark"] .progress-bar {
+  background-color: #9ca3af !important; /* soft grey for dark mode */
+}
+
+/* ===== Force pink checkboxes in light mode ===== */
+input[type="checkbox"].form-check-input {
+  accent-color: #ec4899 !important; /* light pink */
+  background-color: #ec4899 !important;
+  border-color: #ec4899 !important;
+}
+
+/* ===== Grey checkboxes for dark mode ===== */
+[data-bs-theme="dark"] input[type="checkbox"].form-check-input {
+  accent-color: #d1d5db !important; /* light grey */
+  background-color: #d1d5db !important;
+  border-color: #d1d5db !important;
+}
+[data-bs-theme="dark"] .kanban-task {
+  color: #000 !important; /* Make text black in dark mode */
+}
+
+
+
+
+
+
+/* ✨ KPI Card Hover Effect Only */
+.kpi-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.kpi-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 16px rgba(236, 72, 153, 0.15);
+}
+
+/* Manager Dashboard: make checkboxes pink */
+.manager-dashboard input[type="checkbox"],
+input[type="checkbox"] {
+  accent-color: #ec4899 !important; /* matches FlowBoard pink */
+}
+
+/* Make Bootstrap square/check-square icons pink in Manager Dashboard */
+.manager-dashboard .bi-square,
+.manager-dashboard .bi-check-square-fill {
+  color: #ec4899 !important;
+}
+
+
